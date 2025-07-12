@@ -125,6 +125,24 @@ import { ViewportState } from '../../../services/viewport.service';
                   <span class="nav-text">Forms Demo</span>
                 </a>
               </li>
+              <li class="nav-item" *ngIf="isAuthenticated">
+                <a routerLink="/elasticsearch-visualizer" 
+                   routerLinkActive="active" 
+                   class="nav-link"
+                   (click)="onNavLinkClick()">
+                  <span class="nav-icon">🔍</span>
+                  <span class="nav-text">Elasticsearch Visualizer</span>
+                </a>
+              </li>
+              <li class="nav-item" *ngIf="isAuthenticated">
+                <a routerLink="/elasticsearch-filter" 
+                   routerLinkActive="active" 
+                   class="nav-link"
+                   (click)="onNavLinkClick()">
+                  <span class="nav-icon">🧩</span>
+                  <span class="nav-text">Elasticsearch Filter</span>
+                </a>
+              </li>
             </ul>
           </div>
 

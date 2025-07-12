@@ -63,3 +63,19 @@
     --border-color: #4a5568;
   }
 }
+
+.ant-slider-handle {
+  touch-action: pan-x;
+}
+
+.ant-slider-track {
+  touch-action: pan-x;
+}
+
+.ant-slider-rail {
+  touch-action: pan-x;
+}
+
+.ant-slider {
+  touch-action: pan-x;
+}

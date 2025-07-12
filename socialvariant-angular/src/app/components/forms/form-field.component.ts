@@ -1,15 +1,17 @@
-import { Component, Input, Output, EventEmitter, forwardRef, OnInit, OnDestroy } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormControl, AbstractControl } from '@angular/forms';
-import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule } from '@angular/forms';
-import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzInputNumberModule } from 'ng-zorro-antd/input-number';
+import { NzTagModule } from 'ng-zorro-antd/tag';
+import { Component, Input, Output, EventEmitter, forwardRef, OnInit, OnDestroy } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormControl, AbstractControl } from '@angular/forms';
+import { CommonModule, NgIf, NgForOf } from '@angular/common';
+import { ReactiveFormsModule } from '@angular/forms';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
-import { NzTagModule } from 'ng-zorro-antd/tag';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+
+// Removed SharedUiModule import; not needed for standalone component
 
 @Component({
   selector: 'app-form-field',
@@ -17,11 +19,11 @@ import { NzTagModule } from 'ng-zorro-antd/tag';
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    NzInputModule,
-    NzInputNumberModule,
     NzFormModule,
     NzIconModule,
     NzToolTipModule,
+    NzInputModule,
+    NzInputNumberModule,
     NzTagModule
   ],
   providers: [
@@ -56,9 +58,10 @@ import { NzTagModule } from 'ng-zorro-antd/tag';
           [nzHasFeedback]="showFeedback">
           
           <!-- Text Input with Input Group -->
-          <nz-input-group 
-            [nzPrefix]="prefixIcon ? prefixIconTemplate : undefined" 
-            [nzSuffix]="suffixIcon ? suffixIconTemplate : undefined">
+          <nz-input-group>
+            <ng-template *ngIf="prefixIcon" nzPrefix>
+              <i nz-icon [nzType]="prefixIcon" class="input-icon prefix-icon"></i>
+            </ng-template>
             <input 
               *ngIf="type === 'text' || type === 'email' || type === 'password' || type === 'tel' || type === 'url'"
               nz-input
@@ -69,19 +72,12 @@ import { NzTagModule } from 'ng-zorro-antd/tag';
               [readonly]="readonly"
               [maxlength]="maxLength || null"
               [formControl]="control"
-              [nzSize]="'default'"
               (blur)="handleBlur()"
               (focus)="handleFocus()">
+            <ng-template *ngIf="suffixIcon" nzSuffix>
+              <i nz-icon [nzType]="suffixIcon" class="input-icon suffix-icon"></i>
+            </ng-template>
           </nz-input-group>
-
-          <!-- Icon Templates -->
-          <ng-template #prefixIconTemplate>
-            <i nz-icon [nzType]="prefixIcon!" class="input-icon prefix-icon"></i>
-          </ng-template>
-          
-          <ng-template #suffixIconTemplate>
-            <i nz-icon [nzType]="suffixIcon!" class="input-icon suffix-icon"></i>
-          </ng-template>
 
           <!-- Textarea -->
           <textarea 
@@ -94,7 +90,6 @@ import { NzTagModule } from 'ng-zorro-antd/tag';
             [rows]="rows"
             [maxlength]="maxLength || null"
             [formControl]="control"
-            [nzSize]="'default'"
             (blur)="handleBlur()"
             (focus)="handleFocus()">
           </textarea>

@@ -17,5 +17,39 @@
 </head>
 <body>
   <app-root></app-root>
+  <script>
+    (function () {
+      let supportsPassive = false;
+      try {
+        const opts = Object.defineProperty({}, 'passive', {
+          get: function () {
+            supportsPassive = true;
+            return false;
+          }
+        });
+        window.addEventListener('testPassive', null, opts);
+        window.removeEventListener('testPassive', null, opts);
+      } catch (e) { }
+
+      if (supportsPassive) {
+        const originalAddEventListener = EventTarget.prototype.addEventListener;
+        EventTarget.prototype.addEventListener = function (type, listener, options) {
+          if (typeof options === 'boolean') {
+            options = { capture: options };
+          }
+
+          if (!options) {
+            options = {};
+          }
+
+          if (type === 'touchstart' || type === 'touchmove' || type === 'wheel' || type === 'mousewheel') {
+            options.passive = options.passive !== false;
+          }
+
+          return originalAddEventListener.call(this, type, listener, options);
+        };
+      }
+    })();
+  </script>
 </body>
 </html>

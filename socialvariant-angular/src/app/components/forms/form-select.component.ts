@@ -2,10 +2,8 @@ import { Component, Input, Output, EventEmitter, forwardRef } from '@angular/cor
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormControl } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
-import { NzSelectModule } from 'ng-zorro-antd/select';
-import { NzFormModule } from 'ng-zorro-antd/form';
-import { NzIconModule } from 'ng-zorro-antd/icon';
-import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
+
+import { SharedUiModule } from '../../shared/shared-ui.module';
 
 export interface SelectOption {
   label: string;
@@ -19,12 +17,7 @@ export interface SelectOption {
   selector: 'app-form-select',
   standalone: true,
   imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    NzSelectModule,
-    NzFormModule,
-    NzIconModule,
-    NzToolTipModule
+    SharedUiModule
   ],
   providers: [
     {

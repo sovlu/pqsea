@@ -59,7 +59,8 @@
  */
 import './zone-flags';
 import 'zone.js';  // Included with Angular CLI.
-
+(window as any).__Zone_disable_requestAnimationFrame = true;
+(window as any).__Zone_disable_on_property = true;
 /***************************************************************************************************
  * APPLICATION IMPORTS
  */

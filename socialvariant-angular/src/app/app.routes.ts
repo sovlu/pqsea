@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './components/home.component';
+import { ElasticsearchVisualizerComponent } from './components/elasticsearch-visualizer.component';
 import { PageExampleComponent } from './components/page-example.component';
 import { ResponsiveDemoComponent } from './components/responsive-demo.component';
 import { ServicesDemoComponent } from './components/services-demo.component';
@@ -10,6 +11,7 @@ import { RegisterComponent } from './components/register.component';
 import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
 import { AuthLayoutComponent } from './layouts/auth-layout/auth-layout.component';
 import { authGuard, guestGuard, adminGuard } from './guards/auth.guard';
+import { ElasticsearchFilterComponent } from './components/elasticsearch-filter.component';
 
 export const routes: Routes = [
   // Authentication routes (with auth layout)
@@ -92,6 +94,26 @@ export const routes: Routes = [
         data: {
           description: 'Advanced reusable forms with validation, auto-save, and change tracking',
           keywords: 'forms, validation, auto-save, reactive forms, reusable components, SocialVariant'
+        }
+      }
+      ,
+      {
+        path: 'elasticsearch-visualizer',
+        component: ElasticsearchVisualizerComponent,
+        title: 'Elasticsearch Visualizer',
+        data: {
+          description: 'Visualize and run queries against your Elasticsearch cluster',
+          keywords: 'elasticsearch, visualizer, query, search, SocialVariant'
+        }
+      }
+      ,
+      {
+        path: 'elasticsearch-filter',
+        component: ElasticsearchFilterComponent,
+        title: 'Elasticsearch Filter',
+        data: {
+          description: 'Visualize and run queries against your Elasticsearch cluster',
+          keywords: 'elasticsearch, visualizer, query, search, SocialVariant'
         }
       }
     ]
