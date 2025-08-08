@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build SharePoint Document Manager",
+      "type": "shell",
+      "command": "/Volumes/10TB_VID/development/backup/tools/apache-maven-3.9.9/bin/mvn",
+      "args": ["clean", "compile"],
+      "group": "build",
+      "problemMatcher": ["$javac"],
+      "isBackground": false
+    },
+    {
+      "label": "Package SharePoint Document Manager",
+      "type": "shell",
+      "command": "/Volumes/10TB_VID/development/backup/tools/apache-maven-3.9.9/bin/mvn",
+      "args": ["clean", "package", "-DskipTests"],
+      "group": "build",
+      "problemMatcher": ["$javac"],
+      "isBackground": false
+    },
+    {
+      "label": "Run SharePoint Document Manager",
+      "type": "shell",
+      "command": "/Volumes/10TB_VID/development/backup/tools/apache-maven-3.9.9/bin/mvn",
+      "args": ["spring-boot:run"],
+      "group": "test",
+      "problemMatcher": ["$javac"],
+      "isBackground": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+/Volumes/10TB_VID/development/workspace/java-2023-06/chessvaarantjs/robot/sharepointvariant/src/main/java/com/sharepoint/docmanager/service/SharePointService.java
+/Volumes/10TB_VID/development/workspace/java-2023-06/chessvaarantjs/robot/sharepointvariant/src/main/java/com/sharepoint/docmanager/exception/GlobalExceptionHandler.java
+/Volumes/10TB_VID/development/workspace/java-2023-06/chessvaarantjs/robot/sharepointvariant/src/main/java/com/sharepoint/docmanager/controller/AuthController.java
+/Volumes/10TB_VID/development/workspace/java-2023-06/chessvaarantjs/robot/sharepointvariant/src/main/java/com/sharepoint/docmanager/model/DocumentUploadResponse.java
+/Volumes/10TB_VID/development/workspace/java-2023-06/chessvaarantjs/robot/sharepointvariant/src/main/java/com/sharepoint/docmanager/SharePointDocumentManagerApplication.java
+/Volumes/10TB_VID/development/workspace/java-2023-06/chessvaarantjs/robot/sharepointvariant/src/main/java/com/sharepoint/docmanager/config/SharePointProperties.java
+/Volumes/10TB_VID/development/workspace/java-2023-06/chessvaarantjs/robot/sharepointvariant/src/main/java/com/sharepoint/docmanager/model/SharePointToken.java
+/Volumes/10TB_VID/development/workspace/java-2023-06/chessvaarantjs/robot/sharepointvariant/src/main/java/com/sharepoint/docmanager/model/SharePointListItem.java
+/Volumes/10TB_VID/development/workspace/java-2023-06/chessvaarantjs/robot/sharepointvariant/src/main/java/com/sharepoint/docmanager/exception/SharePointAuthException.java
+/Volumes/10TB_VID/development/workspace/java-2023-06/chessvaarantjs/robot/sharepointvariant/src/main/java/com/sharepoint/docmanager/config/OpenApiConfig.java
+/Volumes/10TB_VID/development/workspace/java-2023-06/chessvaarantjs/robot/sharepointvariant/src/main/java/com/sharepoint/docmanager/config/SecurityConfig.java
+/Volumes/10TB_VID/development/workspace/java-2023-06/chessvaarantjs/robot/sharepointvariant/src/main/java/com/sharepoint/docmanager/exception/SharePointServiceException.java
+/Volumes/10TB_VID/development/workspace/java-2023-06/chessvaarantjs/robot/sharepointvariant/src/main/java/com/sharepoint/docmanager/controller/DocumentController.java
+/Volumes/10TB_VID/development/workspace/java-2023-06/chessvaarantjs/robot/sharepointvariant/src/main/java/com/sharepoint/docmanager/service/SharePointAuthService.java

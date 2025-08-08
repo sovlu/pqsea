@@ -1,0 +1,17 @@
+META-INF/spring-configuration-metadata.json
+com/sharepoint/docmanager/model/DocumentUploadResponse$DocumentData.class
+com/sharepoint/docmanager/config/OpenApiConfig.class
+com/sharepoint/docmanager/service/SharePointService.class
+com/sharepoint/docmanager/model/DocumentUploadResponse.class
+com/sharepoint/docmanager/model/SharePointListItem$Metadata.class
+com/sharepoint/docmanager/SharePointDocumentManagerApplication.class
+com/sharepoint/docmanager/config/SecurityConfig.class
+com/sharepoint/docmanager/exception/SharePointServiceException.class
+com/sharepoint/docmanager/service/SharePointAuthService.class
+com/sharepoint/docmanager/exception/SharePointAuthException.class
+com/sharepoint/docmanager/controller/AuthController.class
+com/sharepoint/docmanager/model/SharePointToken.class
+com/sharepoint/docmanager/exception/GlobalExceptionHandler.class
+com/sharepoint/docmanager/config/SharePointProperties.class
+com/sharepoint/docmanager/controller/DocumentController.class
+com/sharepoint/docmanager/model/SharePointListItem.class

@@ -1,0 +1,90 @@
+{
+  "groups": [
+    {
+      "name": "sharepoint",
+      "type": "com.sharepoint.docmanager.config.SharePointProperties",
+      "sourceType": "com.sharepoint.docmanager.config.SharePointProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "sharepoint.api-base-url",
+      "type": "java.lang.String",
+      "sourceType": "com.sharepoint.docmanager.config.SharePointProperties",
+      "defaultValue": "https:\/\/v0484.sharepoint.com\/sites\/dv\/_api"
+    },
+    {
+      "name": "sharepoint.auth-endpoint",
+      "type": "java.lang.String",
+      "sourceType": "com.sharepoint.docmanager.config.SharePointProperties",
+      "defaultValue": "https:\/\/accounts.accesscontrol.windows.net\/{tenantId}\/oauth2\/authorize"
+    },
+    {
+      "name": "sharepoint.client-id",
+      "type": "java.lang.String",
+      "sourceType": "com.sharepoint.docmanager.config.SharePointProperties",
+      "defaultValue": "97593ba1-1130-4f26-808b-7cc785394fc3"
+    },
+    {
+      "name": "sharepoint.client-secret",
+      "type": "java.lang.String",
+      "sourceType": "com.sharepoint.docmanager.config.SharePointProperties",
+      "defaultValue": "nxoW8oqk7SwvIdyDsVKHzVVUPPzAIkeyrrliHLGxquo="
+    },
+    {
+      "name": "sharepoint.document-library",
+      "type": "java.lang.String",
+      "sourceType": "com.sharepoint.docmanager.config.SharePointProperties",
+      "defaultValue": "Shared Documents"
+    },
+    {
+      "name": "sharepoint.list-name",
+      "type": "java.lang.String",
+      "sourceType": "com.sharepoint.docmanager.config.SharePointProperties",
+      "defaultValue": "Work progress Tracker"
+    },
+    {
+      "name": "sharepoint.redirect-uri",
+      "type": "java.lang.String",
+      "sourceType": "com.sharepoint.docmanager.config.SharePointProperties",
+      "defaultValue": "https:\/\/www.localhost.com"
+    },
+    {
+      "name": "sharepoint.resource",
+      "type": "java.lang.String",
+      "sourceType": "com.sharepoint.docmanager.config.SharePointProperties",
+      "defaultValue": "00000003-0000-0ff1-ce00-000000000000\/v0484.sharepoint.com"
+    },
+    {
+      "name": "sharepoint.scope",
+      "type": "java.lang.String",
+      "sourceType": "com.sharepoint.docmanager.config.SharePointProperties",
+      "defaultValue": "https:\/\/v0484.sharepoint.com\/.default"
+    },
+    {
+      "name": "sharepoint.site-url",
+      "type": "java.lang.String",
+      "sourceType": "com.sharepoint.docmanager.config.SharePointProperties",
+      "defaultValue": "https:\/\/v0484.sharepoint.com\/sites\/dv"
+    },
+    {
+      "name": "sharepoint.tenant-id",
+      "type": "java.lang.String",
+      "sourceType": "com.sharepoint.docmanager.config.SharePointProperties",
+      "defaultValue": "33335256-9b4c-4210-8450-1eeaf5916491"
+    },
+    {
+      "name": "sharepoint.token-endpoint",
+      "type": "java.lang.String",
+      "sourceType": "com.sharepoint.docmanager.config.SharePointProperties",
+      "defaultValue": "https:\/\/accounts.accesscontrol.windows.net\/{tenantId}\/tokens\/OAuth\/2"
+    },
+    {
+      "name": "sharepoint.upload-folder",
+      "type": "java.lang.String",
+      "sourceType": "com.sharepoint.docmanager.config.SharePointProperties",
+      "defaultValue": "SharePoint API"
+    }
+  ],
+  "hints": []
+}
