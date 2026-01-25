@@ -1,0 +1,18 @@
+
+[Course]
+  Course_Creator =  NIIT
+  Course_ID = CSC0305
+  Course_System = TextEditor
+  Course_Title = A Technical Introduction to Hitachi HiCommand&reg; Tiered Storage Manager 5.0 - CSC0305
+  Level = 1
+  Max_Fields_CST = 2
+  Total_AUs = 1
+  Total_Blocks = 1
+  Version = 1.0
+ 
+ 
+[Course_Behavior]
+  Max_Normal = 0
+ 
+[Course_Description]
+This course gives an overview of the features of Tiered Storage Manager and outlines the architecture used. It familiarizes the learner with the user interfaces and also depicts scenarios where Tiered Storage Manager will be useful.

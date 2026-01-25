@@ -1,0 +1,57 @@
+import { NextResponse } from 'next/server'
+import type { NextRequest } from 'next/server'
+
+export function middleware(request: NextRequest) {
+  const response = NextResponse.next()
+  
+  // Add compression hint
+  if (!request.headers.get('accept-encoding')?.includes('gzip')) {
+    response.headers.set('Accept-Encoding', 'gzip, deflate, br')
+  }
+  
+  // Add performance headers
+  response.headers.set('X-Content-Type-Options', 'nosniff')
+  response.headers.set('X-Frame-Options', 'DENY')
+  response.headers.set('X-XSS-Protection', '1; mode=block')
+  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
+  
+  // Enable HTTP/2 Server Push hints
+  const pathname = request.nextUrl.pathname
+  
+  if (pathname === '/' || pathname === '/editor' || pathname === '/dashboard') {
+    // Preload critical resources
+    response.headers.append('Link', '</fonts/inter.woff2>; rel=preload; as=font; crossorigin')
+    response.headers.append('Link', '</styles/critical.css>; rel=preload; as=style')
+  }
+  
+  // Add timing headers for monitoring
+  response.headers.set('X-Response-Time', Date.now().toString())
+  
+  // Static assets caching
+  if (
+    pathname.startsWith('/_next/static/') ||
+    pathname.startsWith('/images/') ||
+    pathname.match(/\.(jpg|jpeg|png|gif|svg|ico|webp|woff|woff2|ttf|eot)$/)
+  ) {
+    response.headers.set(
+      'Cache-Control',
+      'public, max-age=31536000, immutable'
+    )
+  }
+  
+  // API routes caching
+  if (pathname.startsWith('/api/templates') || pathname.startsWith('/api/sites')) {
+    response.headers.set(
+      'Cache-Control',
+      'public, max-age=300, s-maxage=600, stale-while-revalidate=1200'
+    )
+  }
+  
+  return response
+}
+
+export const config = {
+  matcher: [
+    '/((?!_next/static|_next/image|favicon.ico).*)',
+  ],
+}

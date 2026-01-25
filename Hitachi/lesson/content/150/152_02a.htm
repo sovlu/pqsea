@@ -1,0 +1,255 @@
+<HTML>
+<HEAD>
+<TITLE>Hitachi Data Systems</TITLE>
+<script language="JavaScript" src="../js/content_int.js"></script>
+<script language="JavaScript" src="../js/content_ext.js"></script>
+<link rel="stylesheet" href="../style/style.css" type="text/css">
+  
+</HEAD>
+
+<BODY bgcolor="#FFFFFF" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" class="text" scroll="auto">
+
+<div id="Layer1" style="position:absolute; width:590px; height:14px; z-index:1; top: 10px; left: 10px;"> 
+  <p>The table below lists the configuration items.</p>
+</div>
+
+<div id="Layer2" style="position:absolute; width:590px; height:56px; z-index:2; top: 35px; left: 10px;">
+    <table width="660" height="31" border="0" cellpadding="0" cellspacing="0" bgcolor="#E55300" class="tableheader">
+    <tr> 
+      <td width="10" align="left" valign="top"><img src="../buttons/tableleftcurve.gif" width="10" height="12"></td>
+      
+	  <td width="125" align="center">Purpose</td>      
+	  <td width="86" align="center">Condition Elements</td>
+	  <td width="70" align="center">Operators</td>
+	  <td width="359" align="center">Values</td>
+	  
+      <td width="10" align="right" valign="top">
+	  <img src="../buttons/tablerightcurve.gif" width="10" height="12"></td>
+    </tr>
+  </table>
+  
+  <table width="660" border="1" cellpadding="4" cellspacing="0" bordercolor="#E55300" class="text">
+    <tr align="left" valign="top" >
+      <td width="123">Filter by LDEV</td>
+	  <td width="77">Device Number</td>
+	  <td width="59" align="left">is</td>
+      <td width="359"> Specify two hexadecimal numbers less than 0x100, delimited 
+        by a colon (:). You cannot specify a blank character before or after a 
+        colon.<br>
+        <br>
+        To specify multiple LDEVs, delimit them by using commas (,) or specify 
+        an LDEV range with a hyphen (-).<br>
+        <br>
+        You cannot specify an LDEV by using a mixture of commas (,) and hyphens 
+        (-).<br>
+        <br>
+        If you use commas (,), you can specify a maximum of 100 LDEVs.<br>
+        <br>
+        If you use hyphens (-), you cannot specify a multiple of LDEV ranges.
+	  </td>
+    </tr>
+    <tr align="left" valign="top">
+      <td width="123">Filter by volume status</td>
+	  <td width="77">Volume Status</td>
+	  <td align="left" width="59">is</td>
+      <td width="359"> 
+        <p>Select a volume status from the drop-down list. You cannot specify 
+          a volume in a Used status as the migration target volume. The displayed 
+          items are:</p>
+        <ul><li>Used: The volume cannot be used as the migration destination.</li>
+          <li>Unused: The volume can be used as the migration destination.</li></ul>
+	  </td>
+    </tr>
+    <tr align="left" valign="top"> 
+      <td width="123">Filter by host name of the application server (search for 
+        volumes used by a host)</td>
+      <td width="77">Host Name</td>
+      <td align="left" width="59"> 
+        <p>is</p>
+        <p>is not</p>
+      </td>
+      <td width="359">Specify a character string up to 75 bytes in length (UTF8 
+        conversion). You cannot specify blank characters.<br>
+        <br>
+        Multiple items cannot be specified.<br>
+        <br>
+        You cannot use a host name that is not registered in Device 
+      Manager.</td>
+    </tr>
+    <tr align="left" valign="top"> 
+      <td width="123">Filter by storage system name (search for volumes within 
+        a storage system)</td>
+      <td width="77">Storage System</td>
+      <td align="center" width="59">&nbsp;</td>
+      <td width="359">Select a storage system from the drop-down list. The drop-down 
+        list displays storage systems in the following format:<br>
+        <br>
+      storage-storage system-name:model-name:serial-number</td>
+    </tr>
+    <tr align="left" valign="top"> 
+      <td width="123">Filter by model name of the<br>
+        storage system (search for volumes within a storage<br>
+      storage system)</td>
+      <td width="77">Storage System Model</td>
+      <td align="left" width="59"> 
+        <p>is</p>
+        <p>is not</p>
+      </td>
+      <td width="359">Select the model name of a storage system from the drop-down 
+        list. Note that the model name displayed in this list corresponds to arrayType 
+        in Device Manager, while the model name displayed in the other windows 
+        corresponds to display ArrayType in Device Manager. The model names that 
+        are displayed depend on the settings in Device Manager.</td>
+    </tr>
+    <tr align="left" valign="top"> 
+      <td width="123">Filter by storage system serial number (volume search 
+        in storage system)</td>
+      <td width="77">Storage System<br>
+      Serial Number</td>
+      <td align="left" width="59"> 
+        <p>is</p>
+        <p>is not</p>
+      </td>
+      <td width="359">Specify a character string up to 75 bytes in length (UTF8 
+        conversion). You cannot specify blank characters.<br>
+        <br>
+      Multiple items cannot be specified.</td>
+    </tr>
+    <tr align="left" valign="top"> 
+      <td width="123">Filter by array group name</td>
+      <td width="77">Array Group</td>
+      <td align="left" width="59"> 
+        <p>is</p>
+        <p>is not</p>
+      </td>
+      <td width="359">Specify a character string up to 75 bytes in length (UTF8 
+        conversion).<br>
+        <br>
+        To specify multiple elements, delimit them by using commas (,). You can 
+      specify a maximum of 100 elements.</td>
+    </tr>
+    <tr align="left" valign="top"> 
+      <td width="123">Filter by RAID level and RAID drive setting</td>
+      <td width="77">RAID Level</td>
+      <td align="left" width="59"> 
+        <p>is</p>
+        <p>is not</p>
+      </td>
+      <td width="359"> 
+        <p><em>Level</em><br>
+          Select a RAID level from the drop-down list. The displayed items are:</p>
+        <ul>
+          <li>RAID0</li>
+          <li>RAID0+1</li>
+          <li>RAID1</li>
+          <li>RAID1+0</li>
+          <li>RAID5</li>
+          <li>RAID6</li>
+        </ul>
+        <p><em>Drive Conf.</em><br>
+          Select a RAID drive setting from the drop-down list. You cannot specify 
+          this value if the RAID level is not being used as a filter condition. 
+        </p>
+      </td>
+    </tr>
+    <tr align="left" valign="top"> 
+      <td width="123">Filter by disk type</td>
+      <td width="77">Disk Type</td>
+      <td align="center" width="59"> 
+        <p>is</p>
+        <p>is not</p>
+      </td>
+      <td width="359"> 
+        <p>Select a disk type from the drop-down list. The displayed items are:</p>
+        <ul>
+          <li>FC</li>
+          <li>AT</li>
+          <li>BD</li>
+        </ul>
+      </td>
+    </tr>
+    <tr align="left" valign="top"> 
+      <td width="123">Filter by volume capacity</td>
+      <td width="77">Capacity</td>
+      <td align="left" width="59">&gt;<br>
+        <br>
+        &gt;=<br><br>
+        &lt;<br><br>
+        &lt;=<br><br>
+        =<br><br>
+      &lt; &gt;</td>
+      <td width="359"> 
+        <p>Enter an integer from 0 to 9223372036854775807 (263-1) to indicate 
+          the capacity of the volume.<br>
+          <br>
+          When specifying volume capacity, you must also specify the unit of capacity.<br>
+          <br>
+          Select the unit of the volume capacity from the drop-down list. The 
+          displayed items are:</p>
+        <ul>
+          <li> KB</li>
+          <li>MB</li>
+          <li>GB</li>
+          <li>TB</li>
+        </ul>
+      </td>
+    </tr>
+    <tr align="left" valign="top"> 
+      <td width="123">Filter by volume lock status</td>
+      <td width="77">Volume Lock<br>
+      Status</td>
+      <td align="left" width="59">is</td>
+      <td width="359"> 
+        <p>Select a volume lock status from the drop-down list. When Locked is 
+          displayed, it means that there is some kind of restriction on the volume.</p>
+        <ul>
+          <li> Locked</li>
+          <li>Unlocked</li>
+        </ul>
+      </td>
+    </tr>
+    <tr align="left" valign="top"> 
+      <td width="123">Filter by emulation type</td>
+      <td width="77">Emulation Type</td>
+      <td align="left" width="59"> 
+        <p>is</p>
+        <p>is not</p>
+      </td>
+      <td width="359"> 
+        <p>Select a displayed emulation type from the drop-down list. The displayed 
+          items are:</p>
+        <ul>
+          <li>OPEN-V</li>
+          <li>OPEN-L</li>
+          <li>OPEN-M</li>
+          <li>OPEN-E</li>
+          <li>OPEN-K</li>
+          <li>OPEN-9</li>
+          <li>OPEN-8</li>
+          <li>OPEN-3</li>
+        </ul>
+      </td>
+    </tr>
+    <tr align="left" valign="top"> 
+      <td width="123">Filter by SLPR number</td>
+      <td width="77">SLPR Number</td>
+      <td align="left" width="59"> 
+        <p>is</p>
+        <p>is not</p>
+      </td>
+      <td width="359">Enter a number from 0 to 31 to indicate an SLPR number.</td>
+    </tr>
+    <tr align="left" valign="top"> 
+      <td width="123">Filter by CLPR number</td>
+      <td width="77">CLPR Number</td>
+      <td align="left" width="59"> 
+        <p>is</p>
+        <p>is not</p>
+      </td>
+      <td width="359">Enter a number from 0 to 31 to indicate a CLPR number.</td>
+    </tr>
+  </table><br>
+</div>
+
+</BODY>
+</HTML>

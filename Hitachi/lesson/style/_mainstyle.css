@@ -1,0 +1,160 @@
+/* last revision 2003.11.13 */
+
+
+.topicTitle	{	font-family: Verdana; 
+			color: 6A1A7A; 
+			text-decoration: none; 
+			font-size: 10px; font-weight: bold
+		}
+.topicPage	{	font-family: Verdana; 
+			color: 6A1A7A; 
+			text-decoration: none; 
+			font-size: 12px; 
+			font-weight: normal
+		}
+.level1		{	font-family: Arial, Helvetica, sans-serif;
+			font-size: 12px;
+			font-weight: normal
+		}
+.level2 	{	font-family: Arial, Helvetica, sans-serif; 
+			font-size: 10px; 
+			clip:   rect(   )
+		}
+
+body 		{	font-family: sans-serif;
+			font-size:10pt;
+		}
+p 		{	font-family: sans-serif;
+			font-size:10pt;
+		}
+p.text 		{	font-family: sans-serif;
+			font-size:10pt;
+		}
+h1 		{	fontFamily : sans-serif;
+			font-size: 11pt;
+			Text-Align : Center;
+		}
+
+textarea	{	font-family: sans-serif;
+			font-size:10pt;
+		}
+
+li 		{	font-family: sans-serif;
+			font-size:9.6pt;
+		}
+
+ul		{	line-height: 11pt;
+		}
+
+td 		{
+		font-family: sans-serif;
+		Text-Align : Left;
+		font-size:9.6pt;
+		}
+
+:link		{
+	 	Text-Decoration:None;
+		}
+:active	 	{
+	 	Text-Decoration:None;
+		}
+:visited 	{
+	 	Text-Decoration:None;
+		}
+a		{
+		font-family:Arial, sans-serif;;
+		text-decoration:none;
+		color:#FFFFFF;
+		background:transparent;
+		}
+a:hover 	{
+		color:#FF9F00;
+		background:transparent;
+		}
+a.tracked	{
+		color:#00ff00;
+		background:transparent;
+		}
+a.subexpanded	{
+		color:#ffffcc;
+		background:transparent;
+		}
+a.subclosed	{
+		color:#ffffcc;
+		background:transparent;
+		}
+
+.root_img	{
+		}
+.preface_img	{
+		}
+.folder_img	{
+		}
+.assessment_img	{
+		}
+.content_img	{
+		margin-left: 20px;
+		}
+.survey_img	{
+		}
+.external_img	{
+		}
+.root_txt	{
+		color:black;
+		background:transparent;
+		font-family:Arial, sans-serif;
+		font-weight : Normal; 
+		font-size:8pt;
+		line-height: 1.3em;
+		margin-bottom: .7em;
+		margin-left: 20px;
+		}
+.preface_txt	{
+		font-family: sans-serif;
+		color:#ffffff;
+		font-size:8pt;
+		line-height: 1em;
+		margin-bottom: .7em;
+		margin-left: 25px;
+		}
+.folder_txt	{
+		font-family: sans-serif;
+		color: #ffffcc;
+		font-size:8pt;
+		line-height: 1em;
+		margin-bottom: .7em;
+		margin-left: 25px;
+		}
+.assessment_txt	{
+		font-family: sans-serif;
+		color:#ffffcc;
+		font-size:8pt;
+		line-height: 1em;
+		margin-bottom: .7em;
+		margin-left: 25px;
+		}
+.content_txt	{
+		font-family: sans-serif;
+		color:#ffffcc;
+		font-size:8pt;
+		line-height: 1em;
+		margin-bottom: .7em;
+		margin-left: 40px;
+		}
+.survey_txt	{
+		color:#ffffcc;
+		font-family: sans-serif;
+		font-size:8pt;
+		line-height: 1em;
+		margin-bottom: .7em;
+		margin-left: 25px;
+		}
+.external_txt	{
+		color:#ffffcc;
+		font-family: sans-serif;
+		font-size:8pt;
+		line-height: 1em;
+		margin-bottom: .7em;
+		margin-left: 25px;
+		}
+

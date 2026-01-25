@@ -1,0 +1,134 @@
+/* last revision 2003.11.14 */
+
+ul		{	line-height: 11pt;
+			list-style-image: url(../buttons/bullet_orange_grid.gif);
+		}
+
+.ulrollover	{	line-height: 11pt;
+			list-style-image: url(../buttons/bullet_white_grid.gif);
+		}
+		
+.topicscore	{	font-family: Verdana; 
+			color: 6A1A7A; 
+			text-decoration: none; 
+			font-size: 14px; 
+			font-weight: bold
+		}
+.questionnumber	{  	font-family: Verdana, Arial, Helvetica, sans-serif; 
+			font-size: 12px; 
+			font-style: italic;
+			font-weight: bold; 
+			color: #000000; 
+			text-decoration: none;
+			margin-top: 10px; 
+			margin-right: 25px; 
+			margin-bottom: 20px; 
+			margin-left: 25px
+		}
+.questionbody	{  	font-family: Verdana, Arial, Helvetica, sans-serif; 
+			font-size: 12px; 
+			font-weight: normal; 
+			color: #000000; 
+			text-decoration: none;
+			margin-top: 10px; 
+			margin-right: 25px; 
+			margin-bottom: 20px; 
+			margin-left: 25px
+		}
+.questionprompt	{	font-family: Verdana, Arial, Helvetica, sans-serif; 
+			font-size: 12px; 
+			font-weight: normal;
+			color: 151d71;
+			text-decoration: none;
+			margin-top: 20px; 
+			margin-right: 25px; 
+			margin-bottom: 20px; 
+			margin-left: 25px
+		}
+.questionnext	{	font-family: Verdana, Arial, Helvetica, sans-serif; 
+			font-size: 12px; 
+			font-weight: normal;
+			color: 151d71;
+			text-decoration: none;
+		}
+.questionchoice	{	font-family: Verdana, Arial, Helvetica, sans-serif; 
+			font-size: 12px; 
+			font-weight: normal;
+			color: 000000;
+			text-decoration: none;
+			margin-top: 20px; 
+			margin-right: 25px; 
+			margin-bottom: 20px; 
+			margin-left: 25px
+		}
+.text 		{  	font-family: Verdana, Arial, Helvetica, sans-serif; 
+			font-size: 12px; 
+			font-weight: normal; 
+			color: #000000; 
+			text-decoration: none
+		}
+.rollmouse	{  	font-family: Verdana, Arial, Helvetica, sans-serif; 
+			font-size: 12px; 
+			font-style: italic;
+			color: #151d71; 
+			text-decoration: none;
+		}
+.mouseover	{  	font-family: Verdana, Arial, Helvetica, sans-serif; 
+			font-size: 12px;
+			color: #ffffff; 
+			text-decoration: none;
+			margin-top: 5px; 
+			margin-right: 5px; 
+			margin-bottom: 5px; 
+			margin-left: 5px
+		}
+.line		{	border: 97A8BA; 
+			border-top-width: 0px; 
+			border-right-width: 1px; 
+			border-bottom-width: 1px; 
+			border-left-width: 0px
+		}
+.border		{	border: #97A8BA solid; 
+			border-width: 0px 1px 1px 0px
+		}
+.tableheader	{	font-family: Verdana, Arial, Helvetica, sans-serif; 
+			font-size: 10px; 
+			font-style: normal; 
+			font-weight: bold; 
+			font-variant: normal; 
+			color: #000000; 
+			text-decoration: none
+		}
+.stableheader	{	font-family: Verdana, Arial, Helvetica, sans-serif; 
+			font-size: 10px; 
+			font-style: normal; 
+			font-weight: bold; 
+			font-variant: normal; 
+			color: #FFFFFF; 
+			text-decoration: none
+		}
+.stabletext	{	font-family: Verdana, Arial, Helvetica, sans-serif; 
+			font-size: 10px; 
+			font-style: normal; 
+			font-weight: normal; 
+			font-variant: normal; 
+			color: #000000; 
+			text-decoration: none
+		}
+.acc 		{	font-family: Verdana, Arial, Helvetica, sans-serif; 
+			font-size: 12px; 
+			font-weight: normal; 
+			color: #282A74; 
+			text-decoration: none
+		}
+.reject 	{	font-family: Verdana, Arial, Helvetica, sans-serif; 
+			font-size: 12px; 
+			font-weight: normal; 
+			color: #FF0000
+		}
+.rejected	{	font-family: Verdana, Arial, Helvetica, sans-serif; 
+			font-size: 12px; 
+			font-weight: normal; 
+			color: #078040; 
+			text-decoration: none
+		}

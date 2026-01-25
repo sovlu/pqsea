@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Distortion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0f0f1e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: #e0e0e0;
+        }
+        
+        .clock-particle {
+            position: absolute;
+            color: rgba(255, 215, 0, 0.3);
+            font-size: 2em;
+            animation: particleFloat 10s infinite ease-in-out;
+            pointer-events: none;
+        }
+        
+        @keyframes particleFloat {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(var(--tx), var(--ty)) rotate(var(--r));
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.5;
+            }
+        }
+        
+        .spiral-time {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 800px;
+            height: 800px;
+            margin: -400px 0 0 -400px;
+            opacity: 0.1;
+            animation: spiralRotate 30s linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes spiralRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .time-ring {
+            position: absolute;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 50%;
+        }
+        
+        .time-ring:nth-child(1) {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            left: 50%;
+            margin: -100px 0 0 -100px;
+            animation: ringPulse 3s ease-in-out infinite;
+        }
+        
+        .time-ring:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            top: 50%;
+            left: 50%;
+            margin: -200px 0 0 -200px;
+            animation: ringPulse 3s ease-in-out infinite 1s;
+        }
+        
+        .time-ring:nth-child(3) {
+            width: 600px;
+            height: 600px;
+            top: 50%;
+            left: 50%;
+            margin: -300px 0 0 -300px;
+            animation: ringPulse 3s ease-in-out infinite 2s;
+        }
+        
+        @keyframes ringPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.2;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.4;
+            }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+        
+        .distorted-header {
+            text-align: center;
+            margin-bottom: 70px;
+            perspective: 1000px;
+        }
+        
+        .distorted-header h1 {
+            font-size: 5em;
+            color: #ffd700;
+            letter-spacing: 20px;
+            animation: timeWarp 5s ease-in-out infinite;
+            transform-style: preserve-3d;
+            text-shadow: 
+                0 0 10px rgba(255, 215, 0, 0.8),
+                0 0 20px rgba(255, 215, 0, 0.6),
+                0 0 40px rgba(255, 215, 0, 0.4);
+        }
+        
+        @keyframes timeWarp {
+            0%, 100% {
+                transform: rotateX(0deg) scale(1);
+                letter-spacing: 20px;
+            }
+            25% {
+                transform: rotateX(10deg) scale(1.05);
+                letter-spacing: 25px;
+            }
+            50% {
+                transform: rotateX(0deg) scale(0.95);
+                letter-spacing: 15px;
+            }
+            75% {
+                transform: rotateX(-10deg) scale(1.02);
+                letter-spacing: 22px;
+            }
+        }
+        
+        .distorted-header p {
+            font-size: 1.8em;
+            color: rgba(255, 215, 0, 0.7);
+            letter-spacing: 8px;
+            animation: subtitleFlicker 3s infinite;
+        }
+        
+        @keyframes subtitleFlicker {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        .temporal-card {
+            background: linear-gradient(135deg, 
+                rgba(30, 30, 60, 0.6) 0%,
+                rgba(20, 20, 40, 0.8) 100%);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px 0;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.7),
+                inset 0 0 30px rgba(255, 215, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            animation: cardDistort 6s ease-in-out infinite;
+        }
+        
+        @keyframes cardDistort {
+            0%, 100% {
+                transform: perspective(1000px) rotateY(0deg);
+                border-radius: 20px;
+            }
+            25% {
+                transform: perspective(1000px) rotateY(2deg);
+                border-radius: 25px 15px 25px 15px;
+            }
+            50% {
+                transform: perspective(1000px) rotateY(0deg);
+                border-radius: 15px 25px 15px 25px;
+            }
+            75% {
+                transform: perspective(1000px) rotateY(-2deg);
+                border-radius: 20px 20px 25px 15px;
+            }
+        }
+        
+        .temporal-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                transparent, 
+                rgba(255, 215, 0, 0.1), 
+                transparent);
+            animation: borderGlow 3s linear infinite;
+            z-index: -1;
+            border-radius: 20px;
+        }
+        
+        @keyframes borderGlow {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        .temporal-card h2 {
+            font-size: 3em;
+            margin-bottom: 25px;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            animation: headerGlitch 4s infinite;
+        }
+        
+        @keyframes headerGlitch {
+            0%, 90%, 100% {
+                transform: translateX(0);
+            }
+            92% {
+                transform: translateX(-5px);
+            }
+            94% {
+                transform: translateX(5px);
+            }
+            96% {
+                transform: translateX(-2px);
+            }
+        }
+        
+        .temporal-card p {
+            font-size: 1.3em;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            color: rgba(224, 224, 224, 0.9);
+        }
+        
+        .warped-text {
+            display: inline-block;
+            animation: textWarp 2s ease-in-out infinite;
+        }
+        
+        @keyframes textWarp {
+            0%, 100% {
+                transform: scaleX(1) skewX(0);
+            }
+            50% {
+                transform: scaleX(1.05) skewX(-2deg);
+            }
+        }
+        
+        .temporal-btn {
+            display: inline-block;
+            padding: 20px 50px;
+            margin: 15px;
+            background: linear-gradient(135deg, 
+                rgba(255, 215, 0, 0.2), 
+                rgba(255, 215, 0, 0.1));
+            color: #ffd700;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.3em;
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .temporal-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.3), transparent);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+            border-radius: 50%;
+        }
+        
+        .temporal-btn:hover::after {
+            width: 400px;
+            height: 400px;
+        }
+        
+        .temporal-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 15px 40px rgba(255, 215, 0, 0.3),
+                0 0 30px rgba(255, 215, 0, 0.5);
+            border-color: #ffd700;
+            color: white;
+        }
+        
+        .btn-group {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .clock-face {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 30px auto;
+            border: 3px solid rgba(255, 215, 0, 0.5);
+            border-radius: 50%;
+            animation: clockSpin 10s linear infinite;
+        }
+        
+        @keyframes clockSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .clock-hand {
+            position: absolute;
+            background: #ffd700;
+            transform-origin: bottom center;
+            left: 50%;
+            animation: handTick 2s steps(12) infinite;
+        }
+        
+        .hour-hand {
+            width: 4px;
+            height: 40px;
+            margin-left: -2px;
+            bottom: 50%;
+        }
+        
+        .minute-hand {
+            width: 3px;
+            height: 55px;
+            margin-left: -1.5px;
+            bottom: 50%;
+            animation-duration: 1s;
+        }
+        
+        @keyframes handTick {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="spiral-time">
+        <div class="time-ring"></div>
+        <div class="time-ring"></div>
+        <div class="time-ring"></div>
+    </div>
+    
+    <div class="container">
+        <div class="distorted-header">
+            <h1>TIME DISTORTION</h1>
+            <p>WHEN MOMENTS BEND AND BREAK</p>
+        </div>
+        
+        <div class="temporal-card">
+            <div class="clock-face">
+                <div class="clock-hand hour-hand"></div>
+                <div class="clock-hand minute-hand"></div>
+            </div>
+            
+            <h2>Beyond the <span class="warped-text">Linear</span> Flow</h2>
+            <p>
+                Time is not the rigid construct we've been taught. It bends, it warps, it loops 
+                back upon itself like a Möbius strip of moments. Past and future collapse into an 
+                eternal now that stretches infinitely in all directions simultaneously.
+            </p>
+            <p>
+                In this realm, yesterday's dreams influence tomorrow's memories. Cause and effect 
+                dance a tango where neither leads. Moments that haven't happened yet cast shadows 
+                on events that occurred millennia ago.
+            </p>
+        </div>
+        
+        <div class="temporal-card">
+            <h2>The <span class="warped-text">Elasticity</span> of Now</h2>
+            <p>
+                Experience the fluidity of temporal perception. Watch as seconds stretch into 
+                eternities and centuries compress into heartbeats. Here, time is not measured—
+                it is felt, tasted, lived in ways that clocks cannot comprehend.
+            </p>
+            <p>
+                We exist in the spaces between ticks, in the quantum foam of chronological 
+                possibility. Every decision creates a new timeline, every thought spawns alternate 
+                realities. You are not moving through time—time is moving through you.
+            </p>
+            
+            <div class="btn-group">
+                <a href="#" class="temporal-btn">Step Outside Time</a>
+                <a href="#" class="temporal-btn">Rewind Reality</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Generate floating clock symbols
+        const symbols = ['⏰', '⏱️', '⌚', '🕰️', '⏳', '⌛'];
+        const container = document.body;
+        
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'clock-particle';
+            particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.setProperty('--tx', (Math.random() - 0.5) * 200 + 'px');
+            particle.style.setProperty('--ty', (Math.random() - 0.5) * 200 + 'px');
+            particle.style.setProperty('--r', (Math.random() - 0.5) * 720 + 'deg');
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            container.appendChild(particle);
+        }
+    </script>
+</body>
+</html>

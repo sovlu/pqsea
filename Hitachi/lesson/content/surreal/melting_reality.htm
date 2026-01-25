@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melting Reality</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(180deg, 
+                #ff6b6b 0%, 
+                #ee5a6f 20%, 
+                #c44569 40%, 
+                #6c5ce7 60%, 
+                #a29bfe 80%, 
+                #fd79a8 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .drip {
+            position: absolute;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.6));
+            animation: dripping 3s linear infinite;
+        }
+        
+        .drip:nth-child(1) { left: 10%; height: 100px; animation-delay: 0s; }
+        .drip:nth-child(2) { left: 25%; height: 150px; animation-delay: 0.5s; }
+        .drip:nth-child(3) { left: 45%; height: 120px; animation-delay: 1s; }
+        .drip:nth-child(4) { left: 60%; height: 180px; animation-delay: 1.5s; }
+        .drip:nth-child(5) { left: 80%; height: 140px; animation-delay: 2s; }
+        .drip:nth-child(6) { left: 90%; height: 110px; animation-delay: 2.5s; }
+        
+        @keyframes dripping {
+            0% {
+                top: -200px;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: 100vh;
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+        
+        .melting-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .melting-header h1 {
+            font-size: 5em;
+            color: white;
+            text-shadow: 
+                0 5px 0 rgba(0,0,0,0.1),
+                0 10px 20px rgba(0,0,0,0.3);
+            animation: melt 4s ease-in-out infinite;
+            transform-origin: center bottom;
+            letter-spacing: 10px;
+        }
+        
+        @keyframes melt {
+            0%, 100% {
+                transform: scaleY(1) scaleX(1);
+            }
+            50% {
+                transform: scaleY(1.3) scaleX(0.9);
+            }
+        }
+        
+        .liquid-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            padding: 60px;
+            margin: 50px 0;
+            color: white;
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.4),
+                inset 0 0 30px rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+            animation: liquidMove 6s ease-in-out infinite;
+        }
+        
+        @keyframes liquidMove {
+            0%, 100% {
+                border-radius: 40px 40px 40px 40px;
+            }
+            25% {
+                border-radius: 60px 30px 50px 35px;
+            }
+            50% {
+                border-radius: 30px 60px 35px 50px;
+            }
+            75% {
+                border-radius: 50px 35px 60px 30px;
+            }
+        }
+        
+        .liquid-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .liquid-card h2 {
+            font-size: 3em;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .liquid-card p {
+            font-size: 1.3em;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .distorted-text {
+            display: inline-block;
+            animation: distort 2s ease-in-out infinite;
+        }
+        
+        @keyframes distort {
+            0%, 100% {
+                transform: scaleX(1) skewX(0deg);
+            }
+            50% {
+                transform: scaleX(1.1) skewX(-5deg);
+            }
+        }
+        
+        .viscous-button {
+            display: inline-block;
+            padding: 20px 50px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+            color: white;
+            text-decoration: none;
+            border-radius: 60px;
+            font-size: 1.3em;
+            border: 3px solid rgba(255,255,255,0.5);
+            backdrop-filter: blur(10px);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            margin: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .viscous-button:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(255,255,255,0.2));
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            border-radius: 30px;
+        }
+        
+        .button-group {
+            text-align: center;
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .blob {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15), transparent);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation: blobMove 8s ease-in-out infinite;
+        }
+        
+        .blob-1 {
+            top: 20%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+        
+        .blob-2 {
+            bottom: 20%;
+            left: 5%;
+            animation-delay: 2s;
+        }
+        
+        @keyframes blobMove {
+            0%, 100% {
+                border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                border-radius: 70% 30% 50% 50% / 60% 40% 60% 40%;
+                transform: translate(30px, -30px) rotate(90deg);
+            }
+            50% {
+                border-radius: 30% 70% 40% 60% / 50% 60% 40% 60%;
+                transform: translate(0, 0) rotate(180deg);
+            }
+            75% {
+                border-radius: 60% 40% 60% 40% / 70% 30% 50% 50%;
+                transform: translate(-30px, 30px) rotate(270deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="drip"></div>
+    <div class="drip"></div>
+    <div class="drip"></div>
+    <div class="drip"></div>
+    <div class="drip"></div>
+    <div class="drip"></div>
+    
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <div class="container">
+        <div class="melting-header">
+            <h1>MELTING REALITY</h1>
+        </div>
+        
+        <div class="liquid-card">
+            <h2>Where <span class="distorted-text">Solid</span> Becomes <span class="distorted-text">Fluid</span></h2>
+            <p>
+                Welcome to a world where the laws of physics surrender to the whims of imagination. 
+                Here, walls flow like honey, thoughts crystallize into tangible forms, and time itself 
+                becomes a viscous substance you can swim through.
+            </p>
+            <p>
+                Watch as reality drips and reforms, as certainties dissolve into infinite possibilities. 
+                Every surface ripples with potential, every moment stretches and contracts like warm taffy 
+                in the hands of a cosmic child.
+            </p>
+        </div>
+        
+        <div class="liquid-card">
+            <h2>Embrace the <span class="distorted-text">Fluidity</span></h2>
+            <p>
+                In this realm, resistance is futile—not because of force, but because rigidity itself 
+                has melted away. Adaptability isn't a skill here; it's the fundamental nature of existence. 
+                Ideas flow into one another, colors bleed across boundaries, and definitions become deliciously 
+                ambiguous.
+            </p>
+            <p>
+                Let go of what you think you know. Allow your perceptions to soften, your beliefs to become 
+                malleable, your expectations to liquify into pure wonder. This is the art of becoming formless—
+                the ultimate freedom.
+            </p>
+            
+            <div class="button-group">
+                <a href="#" class="viscous-button">Dissolve Into Dream</a>
+                <a href="#" class="viscous-button">Flow Forward</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
